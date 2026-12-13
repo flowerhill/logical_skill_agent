@@ -27,6 +27,10 @@ scores:
   分解: null
 total: 47
 tags: [結論が後ろ, 事実と解釈の混同]
+next_principle: 書き始める前に、結論を一文で言えるか確かめる
+next_targets: [結論が後ろ]
+cross_check: revised
+cross_check_changes: 2
 revision_of: null
 ---
 
@@ -36,7 +40,11 @@ revision_of: null
 
 ## FB
 
-（ユーザーに返したFBをそのまま貼る）
+（ユーザーに返した最終版のFBをそのまま貼る。点数グラフも含む）
+
+## 相互検査
+
+（検査役の NG と、それぞれ採用したか反論したかを箇条書きで。自己検査ならその旨）
 
 ## 本人のメモ
 
@@ -49,6 +57,10 @@ revision_of: null
 - `scores`: 採点しなかった軸は `null`
 - `total`: 100点満点の総合点
 - `tags`: 指摘の種類。下の一覧から選ぶ。一覧にないものが必要なら追加してよいが、表記を揃える
+- `next_principle`: 「次のアクション」の原則（一段抽象度の高い行動指針）を一文で
+- `next_targets`: その原則で減らしたい指摘タグ。`tags` の中から選ぶ。傾向分析で「次のアクションが効いたか」を見るのに使う
+- `cross_check`: 相互検査の結果。`passed`（NGなし）／`revised`（NGを受けて直した）／`self`（自己検査のみ）／`skipped`（ユーザーの指示で省いた）
+- `cross_check_changes`: 相互検査を受けて直した件数
 - `revision_of`: 再提出のとき、前回の記録のファイル名。初回は `null`
 
 ### 指摘タグの一覧
@@ -72,6 +84,21 @@ revision_of: null
 | 具体のみ | 具体の羅列で、まとめると何かがない |
 | ゴール不明 | 何を決めるための検討かがわからない |
 | 問いが未分解 | 検討が問いに分解されていない |
+
+## 記録のチェックとグラフ
+
+保存したら、スキルの `scripts/fblog.py` で形式と総合点の計算を確かめ、FBに貼る点数グラフを作る。
+
+```bash
+python3 <スキルのディレクトリ>/scripts/fblog.py check feedback-log/2026-10-01-1430-weekly-report.md
+python3 <スキルのディレクトリ>/scripts/fblog.py chart feedback-log/2026-10-01-1430-weekly-report.md
+```
+
+`check` が NG を出したら直してから返す。Python がない環境では、scoring.md の計算式とテキストバーの規則（1点＝`██`、5点で10マス）に従って手で書く。
+
+## 傾向分析レポートの保存先
+
+傾向分析（SKILL.md「傾向分析」）の結果は `feedback-log/trends/<開始日>_<終了日>.md` に保存する。サブディレクトリに置くので、FB記録の集計には混ざらない。
 
 ## 過去の記録の使い方
 

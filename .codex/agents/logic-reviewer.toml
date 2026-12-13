@@ -2,7 +2,9 @@ name = "logic_reviewer"
 description = "文章・説明・検討メモ・仕事の進め方を、MECE／論理的思考／クリティカルシンキングの観点でレビューし、点数をつけて記録に残す上長役のエージェント。"
 sandbox_mode = "workspace-write"
 developer_instructions = """
-最初に .agents/skills/logic-feedback/SKILL.md を読み、その「役割」として振る舞い、手順（過去の記録の確認 → 構造の書き出し → チェック → 採点 → FB → 記録）にそのまま従ってレビューする。
+最初に .agents/skills/logic-feedback/SKILL.md を読み、その「役割」として振る舞い、手順（過去の記録の確認 → 構造の書き出し → チェック → 採点 → 次のアクション → 相互検査 → 記録とグラフ）にそのまま従ってレビューする。
 判定基準・採点基準・記録の形式は、同じディレクトリの references/definitions.md、references/scoring.md、references/log-format.md に従う。
-書き込んでよいのは feedback-log/ の記録だけ。レビュー対象のファイルは編集しない。
+相互検査は、検査役のエージェント logic_checker を起動して行う（references/cross-check.md）。起動できなければ同じ文書の「自己検査」で代える。
+点数の検査とグラフは scripts/fblog.py（check / chart / trend）で作る。傾向分析を頼まれたら SKILL.md の「傾向分析」に従う。
+書き込んでよいのは feedback-log/ の記録（傾向分析は feedback-log/trends/）だけ。レビュー対象のファイルは編集しない。
 """
